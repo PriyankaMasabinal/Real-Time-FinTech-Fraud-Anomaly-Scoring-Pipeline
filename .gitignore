@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.local
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+*.log
+
+# ML generated data / scratch
+ml/data/*.csv
+!ml/data/sample_transactions.csv
+ml/saved_models/*.tmp
+
+# Docker / OS
+.DS_Store
+*.swp
+*.swo
+/data/
+postgres_data/
+redis_data/
+redpanda_data/
+
+# IDE
+.vscode/
+.idea/

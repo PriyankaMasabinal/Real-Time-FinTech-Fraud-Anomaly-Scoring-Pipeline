@@ -1,0 +1,32 @@
+# Kafka / Redpanda Topic Initialization Reference
+# Topics created automatically by infrastructure/docker-compose.yml init service:
+#   - transactions.raw    (partitions=3, retention=24h)
+#   - transactions.scored (partitions=3, retention=24h)
+#   - transactions.dlq    (partitions=1, retention=7d)
+#
+# Recommended production settings:
+#   - replication.factor=3
+#   - min.insync.replicas=2
+#   - acks=all
+#   - enable.idempotence=true
+#   - compression.type=lz4
+
+topics:
+  - name: transactions.raw
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 86400000
+      cleanup.policy: delete
+  - name: transactions.scored
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 86400000
+      cleanup.policy: delete
+  - name: transactions.dlq
+    partitions: 1
+    replication_factor: 1
+    config:
+      retention.ms: 604800000
+      cleanup.policy: delete
